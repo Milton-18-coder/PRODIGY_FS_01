@@ -102,9 +102,6 @@ export const userIdParamValidation = [
   param('id').isMongoId().withMessage('Invalid user ID'),
 ];
 
-/**
- * Formats express-validator failures into a structured 400 AppError.
- */
 export const handleValidationErrors = (req, _res, next) => {
   const result = validationResult(req);
   if (result.isEmpty()) {

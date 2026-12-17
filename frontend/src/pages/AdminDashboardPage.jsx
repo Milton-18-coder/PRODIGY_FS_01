@@ -114,7 +114,6 @@ export const AdminDashboardPage = () => {
 
         <Alert variant="error" message={error} />
 
-        {/* Stats Cards */}
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
             <div className="flex items-center justify-between text-slate-400">
@@ -141,7 +140,6 @@ export const AdminDashboardPage = () => {
           </div>
         </div>
 
-        {/* User Table */}
         <section className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/80 shadow-xl">
           <div className="border-b border-slate-800 px-6 py-4">
             <h2 className="text-base font-semibold text-white">Registered Users</h2>

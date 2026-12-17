@@ -2,10 +2,6 @@ import { User } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 
-/**
- * GET /api/admin/dashboard
- * Returns system user statistics and user directory (admin only).
- */
 export const getAdminDashboard = asyncHandler(async (_req, res) => {
   const [users, totalUsers, adminCount, standardUserCount] = await Promise.all([
     User.find().sort({ createdAt: -1 }),
@@ -25,10 +21,6 @@ export const getAdminDashboard = asyncHandler(async (_req, res) => {
   });
 });
 
-/**
- * PATCH /api/admin/users/:id/role
- * Allows an administrator to update another user's role.
- */
 export const updateUserRole = asyncHandler(async (req, res) => {
   const { id } = req.params;
   const { role } = req.body;
@@ -52,10 +44,6 @@ export const updateUserRole = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * DELETE /api/admin/users/:id
- * Allows an administrator to remove another user account.
- */
 export const deleteUser = asyncHandler(async (req, res) => {
   const { id } = req.params;
 

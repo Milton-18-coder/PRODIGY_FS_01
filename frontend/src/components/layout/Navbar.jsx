@@ -86,7 +86,6 @@ export const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile navigation bar */}
       <div className="flex items-center gap-2 border-t border-slate-800/70 px-4 py-2 sm:hidden">
         <Link to="/dashboard" className={navLinkClass('/dashboard')}>
           <LayoutDashboard className="h-4 w-4" />

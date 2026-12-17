@@ -80,7 +80,6 @@ export const DashboardPage = () => {
       <Navbar />
 
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-        {/* Welcome Banner */}
         <section className="relative overflow-hidden rounded-2xl border border-indigo-500/25 bg-gradient-to-r from-indigo-950/90 via-slate-900 to-violet-950/70 p-6 shadow-xl sm:p-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div className="space-y-1.5">
@@ -114,9 +113,7 @@ export const DashboardPage = () => {
           </div>
         </section>
 
-        {/* Main Content Grid */}
         <div className="grid gap-6 lg:grid-cols-2">
-          {/* Profile Information Card */}
           <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 shadow-lg backdrop-blur-sm">
             <div className="mb-5 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
@@ -210,7 +207,6 @@ export const DashboardPage = () => {
             )}
           </section>
 
-          {/* Account Details Card */}
           <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 shadow-lg backdrop-blur-sm">
             <div className="mb-5 flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">

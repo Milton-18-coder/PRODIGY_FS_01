@@ -1,8 +1,5 @@
 const BLOCKED_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
-/**
- * Recursively strips MongoDB operator keys ($ / .) and prototype-pollution keys.
- */
 const sanitizeValue = (value, keyName = '') => {
   if (typeof value === 'string') {
     const isPasswordField = keyName.toLowerCase().includes('password');
@@ -27,9 +24,6 @@ const sanitizeValue = (value, keyName = '') => {
   return value;
 };
 
-/**
- * Express middleware that sanitizes req.body and req.params in-place.
- */
 export const sanitizeInputs = (req, _res, next) => {
   if (req.body && typeof req.body === 'object') {
     req.body = sanitizeValue(req.body);

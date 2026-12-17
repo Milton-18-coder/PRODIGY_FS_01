@@ -4,9 +4,6 @@ import { AppError } from '../utils/AppError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { clearAuthCookie, verifyToken } from '../utils/token.js';
 
-/**
- * Verifies the JWT stored in the HTTP-only cookie and loads the authenticated user.
- */
 export const protect = asyncHandler(async (req, res, next) => {
   const token = req.cookies?.[env.cookieName];
 
@@ -35,9 +32,6 @@ export const protect = asyncHandler(async (req, res, next) => {
   next();
 });
 
-/**
- * Restricts route access to users whose role is included in allowedRoles.
- */
 export const authorizeRoles = (...allowedRoles) => {
   const normalizedAllowed = allowedRoles.map((role) => role.toLowerCase());
 

@@ -3,7 +3,6 @@ import { ShieldCheck } from 'lucide-react';
 export const AuthLayout = ({ title, subtitle, children }) => {
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 px-4 py-10">
-      {/* Decorative gradient glow */}
       <div className="pointer-events-none absolute -top-28 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-indigo-500/20 blur-3xl" />
       <div className="pointer-events-none absolute right-0 bottom-0 h-80 w-80 rounded-full bg-violet-500/15 blur-3xl" />
 

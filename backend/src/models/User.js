@@ -67,9 +67,6 @@ userSchema.pre('save', async function hashPasswordIfModified() {
   this.password = await bcrypt.hash(this.password, salt);
 });
 
-/**
- * Compares a plaintext candidate password against the stored bcrypt hash.
- */
 userSchema.methods.comparePassword = async function comparePassword(candidatePassword) {
   return bcrypt.compare(candidatePassword, this.password);
 };

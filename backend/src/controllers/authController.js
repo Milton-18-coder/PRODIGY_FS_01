@@ -1,14 +1,9 @@
 import crypto from 'node:crypto';
-import { env } from '../config/env.js';
 import { User } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { clearAuthCookie, generateToken, setAuthCookie } from '../utils/token.js';
 
-/**
- * POST /api/auth/register
- * Creates a new standard user account and issues an HTTP-only JWT cookie.
- */
 export const register = asyncHandler(async (req, res) => {
   const { name, email, password } = req.body;
 
@@ -17,7 +12,6 @@ export const register = asyncHandler(async (req, res) => {
     throw new AppError('An account with this email address already exists.', 409);
   }
 
-  // Explicitly assign 'user' role to prevent client-side privilege escalation
   const user = await User.create({
     name,
     email,
@@ -35,10 +29,6 @@ export const register = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * POST /api/auth/login
- * Authenticates a user by email & password and sets an HTTP-only JWT cookie.
- */
 export const login = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
 
@@ -62,10 +52,6 @@ export const login = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * POST /api/auth/logout
- * Clears the HTTP-only authentication cookie.
- */
 export const logout = asyncHandler(async (_req, res) => {
   clearAuthCookie(res);
   res.status(200).json({
@@ -74,10 +60,6 @@ export const logout = asyncHandler(async (_req, res) => {
   });
 });
 
-/**
- * GET /api/auth/me
- * Returns the currently authenticated user's profile.
- */
 export const getMe = asyncHandler(async (req, res) => {
   res.status(200).json({
     success: true,
@@ -85,10 +67,6 @@ export const getMe = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * PATCH /api/auth/me
- * Updates the authenticated user's editable profile fields (name only).
- */
 export const updateProfile = asyncHandler(async (req, res) => {
   const { name } = req.body;
   req.user.name = name;
@@ -101,10 +79,6 @@ export const updateProfile = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * POST /api/auth/forgot-password
- * Generates a short-lived password reset token without revealing account existence.
- */
 export const forgotPassword = asyncHandler(async (req, res) => {
   const { email } = req.body;
   const user = await User.findOne({ email: email.toLowerCase() });
@@ -117,10 +91,6 @@ export const forgotPassword = asyncHandler(async (req, res) => {
     user.resetPasswordExpires = new Date(Date.now() + 15 * 60 * 1000);
     await user.save({ validateBeforeSave: false });
 
-    if (env.nodeEnv === 'development') {
-      const resetUrl = `${env.clientUrl}/reset-password/${rawToken}`;
-      console.info(`[DEV PASSWORD RESET] Reset link for ${user.email}: ${resetUrl}`);
-    }
   }
 
   res.status(200).json({
@@ -130,10 +100,6 @@ export const forgotPassword = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * POST /api/auth/reset-password/:token
- * Validates the reset token and updates the user's password.
- */
 export const resetPassword = asyncHandler(async (req, res) => {
   const { token } = req.params;
   const { password } = req.body;
